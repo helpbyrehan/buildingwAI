@@ -2,5 +2,5 @@
 window.AETHER_CONFIG = {
   // Optional: https://YOUR_PROJECT.supabase.co/functions/v1/weather
   // Empty uses Open-Meteo directly. A configured helper supplies the five current values.
-  weatherHelperUrl: ""
+  weatherHelperUrl: "https://mebohtnjiyxdpjwbdokv.supabase.co/functions/v1/rapid-api"
 };
