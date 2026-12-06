@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1d">
+  <meta name="description" content="AetherWeather: explore Earth, check live weather, and discover your next destination.">
+  <title>AetherWeather · A world of weather</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="weather-core.js"></script>
+  <script defer src="globe.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to weather</a>
+<header class="topbar">
+  <a class="brand" href="#main" aria-label="AetherWeather home"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M8 2h10v4h4v4h4v10H2V10h4V6h2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 14h6v-4h6v4h4M10 20v4m8-4v4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>AETHER<span class="white">WEATHER</span><small>YOUR WINDOW TO THE WORLD</small></span></a>
+  <nav aria-label="Main"><a href="#main" class="active">Globe</a><a href="#forecast">Forecast</a><button id="aboutButton">Field notes</button></nav>
+  <div class="header-end"><span class="quiet">EARTH, RIGHT NOW</span><time id="clock">--:--:-- UTC</time></div>
+</header>
+<main id="main">
+  <div class="intro"><div><p class="eyebrow">GLOBAL WEATHER STATION / V1.0</p><h1>A world of weather.</h1></div><div class="intro-tools"><button id="locate" class="mint-button">◎ Use my location</button><button id="units" aria-label="Switch to Fahrenheit">°C / °F</button></div></div>
+  <div class="dashboard">
+    <section class="weather-panel" aria-labelledby="placeName">
+      <div class="section-label">YOUR COORDINATES <span id="dayBadge" class="tag">—</span></div>
+      <h2 id="placeName">Al Khobar</h2><p id="placeRegion" class="quiet">Saudi Arabia</p>
+      <p id="coords" class="mono coordinates">26.28° N · 50.21° E</p>
+      <div class="current-hero"><span id="weatherIcon" class="weather-icon" aria-hidden="true"></span><span id="temperature">—</span></div>
+      <p id="condition" class="condition">Connecting to the atmosphere…</p>
+      <p id="weatherStatus" role="status" class="data-status">Requesting current weather</p>
+      <div class="metrics"><div><span>HUMIDITY</span><strong id="humidity">—</strong></div><div><span>WIND SPEED</span><strong id="windSpeed">—</strong></div><div><span>FEELS LIKE</span><strong id="feelsLike">—</strong></div><div><span>RAIN TODAY</span><strong id="rainChance">—</strong></div></div>
+      <div class="weather-actions"><button id="focus">⌖ Focus globe</button><button id="refresh" aria-label="Refresh weather">↻ Refresh</button></div>
+      <p class="tiny">Weather values are live model estimates from Open-Meteo. Refreshed every 15 minutes.</p>
+    </section>
+    <section class="earth-panel" aria-label="Interactive Earth">
+      <div class="earth-top"><span class="section-label">ORBITAL VIEW</span><span class="tag" id="globeStatus">LOADING EARTH</span></div>
+      <div id="globe" tabindex="0" role="application" aria-label="3D Earth. Drag or use arrow keys to rotate; pinch, scroll, or use plus and minus to zoom."><div class="orbit-ring"></div><div id="globeFallback" hidden>3D Earth needs WebGL. Try a recent browser with graphics acceleration enabled. Weather and search still work.</div></div>
+      <div class="earth-bottom"><p id="layerSummary">WIND FLOW · SIMULATED</p><div class="globe-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetView" aria-label="Reset globe view">⌖</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="pause" aria-pressed="false" aria-label="Pause animation">Ⅱ</button></div><p class="tiny">DRAG TO ROTATE · SCROLL TO ZOOM</p></div>
+    </section>
+    <aside class="control-panel">
+      <form id="searchForm" role="search"><label for="citySearch" class="section-label">FIND YOUR CORNER</label><div class="searchbox"><input id="citySearch" type="search" placeholder="Search any city…" autocomplete="off" minlength="2" maxlength="100" aria-describedby="searchStatus"><button aria-label="Search cities" type="submit">⌕</button></div></form>
+      <p id="searchStatus" role="status" class="tiny">City, region, or postal code</p><div id="searchResults" aria-label="Search results"></div>
+      <div class="layers-heading"><h2 class="section-label">MAP LAYERS</h2><span class="tiny">TOGGLE TO EXPLORE</span></div>
+      <div class="layers">
+        <label><input type="checkbox" data-layer="satellite" checked><span>Satellite surface<small>STATIC IMAGERY</small></span></label>
+        <label><input type="checkbox" data-layer="dayNight" checked><span>Day / night<small>UTC CALCULATED</small></span></label>
+        <label><input type="checkbox" data-layer="wind" checked><span>Wind flow<small class="sim">SIMULATED</small></span></label>
+        <label><input type="checkbox" data-layer="temperature"><span>Temperature<small class="sim">SIMULATED</small></span></label>
+        <label><input type="checkbox" data-layer="rain"><span>Precipitation<small class="sim">SIMULATED</small></span></label>
+        <label><input type="checkbox" data-layer="clouds"><span>Cloud cover<small>STATIC IMAGE</small></span></label>
+        <label><input type="checkbox" data-layer="grid"><span>Coordinate grid<small>15° INTERVALS</small></span></label>
+        <label><input type="checkbox" data-layer="cities" checked><span>Destination pins<small>SELECTED + POPULAR</small></span></label>
+      </div>
+      <p class="layer-note">An Earth to explore.<br>Simulated layers illustrate patterns; they are not global weather measurements.</p>
+    </aside>
+  </div>
+  <section class="destinations" aria-labelledby="destTitle"><div class="section-header"><div><p class="eyebrow">SOMEWHERE ELSE, RIGHT NOW</p><h2 id="destTitle">Where next?</h2></div><span class="tiny" id="destStatus">Fetching destination weather…</span></div><div id="destinationCards" class="destination-grid"></div></section>
+  <section id="forecast" aria-labelledby="forecastTitle"><div class="section-header"><div><p class="eyebrow">PLAN A LITTLE AHEAD</p><h2 id="forecastTitle">The next chapter.</h2></div><div class="tabs" aria-label="Forecast range"><button id="hourlyTab" aria-pressed="true">24 hours</button><button id="dailyTab" aria-pressed="false">7 days</button></div></div><p id="forecastStatus" class="tiny" role="status">Forecast for Al Khobar · local time</p><div id="forecastCards" class="forecast-grid"></div></section>
+  <footer><span class="footer-brand">AETHER / <span class="quiet">LOOK UP. LOOK AROUND.</span></span><span>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Places: GeoNames</span><button id="creditsButton">Sources & limitations</button></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="about"><div class="dialog-heading"><span class="eyebrow">AETHERWEATHER / FIELD NOTES</span><button id="closeAbout" aria-label="Close field notes">×</button></div><h2>A little perspective.</h2><p>A minimal weather observatory, inspired by the mint/navy AetherWeather concept, World Monitor’s layer controls, and <a href="https://earth.nullschool.net/" target="_blank" rel="noopener">earth.nullschool.net</a>.</p><h3>What is live?</h3><p>Current weather, city search, travel cards, and forecasts use Open-Meteo. “Live” means the latest available weather-model estimate, not a sensor reading. Retrieval time is shown; cached readings are labeled.</p><h3>What is illustrated?</h3><p>Wind trails, global temperature colors, and rain patches are mathematical simulations. Satellite and cloud images are static. Day/night is an approximate astronomical calculation from your device’s UTC clock. There is no live satellite, radar, or global forecast grid.</p><h3>Your location stays yours.</h3><p>Location is requested only when you press “Use my location.” Coordinates are sent to Open-Meteo and, if configured, your Supabase helper to retrieve weather. They are kept in memory, not saved by this page. City weather may be cached in your browser for up to 24 hours.</p><h3>Credits</h3><p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> weather data: CC BY 4.0; geocoding: GeoNames. Static Earth assets: Three.js example texture collection, NASA Blue Marble / Earth at Night imagery. Renderer: Three.js, MIT. Original interface and simulation code: MIT. See THIRD_PARTY.md in the project for source links.</p><p class="tiny">Free API access is intended for noncommercial use within provider limits. This starter is for learning and everyday exploration. Geolocation needs HTTPS or localhost, and the globe needs WebGL.</p></dialog>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Public weather only; no database access and no privileged client keys.
+[functions.weather]
+verify_jwt = false
